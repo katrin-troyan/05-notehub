@@ -16,7 +16,9 @@ const initialValues: NoteFormValues = {
   content: "",
   tag: "Todo",
 };
-
+interface NoteFormProps {
+  onClose: () => void;
+}
 const validationSchema = Yup.object().shape({
   title: Yup.string()
     .min(3, "Name must be at least 3 characters")
@@ -28,7 +30,7 @@ const validationSchema = Yup.object().shape({
     .required("Tag is required"),
 });
 
-const NoteForm = () => {
+const NoteForm = ({ onClose }: NoteFormProps) => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
@@ -45,6 +47,7 @@ const NoteForm = () => {
     try {
       await mutation.mutateAsync(values);
       actions.resetForm();
+      onClose();
     } catch (error) {
       console.error(error);
     }

@@ -41,7 +41,7 @@ const Modal = ({ onClose }: ModalProps) => {
       onClick={handleBackdropClick}
     >
       <div className={css.modal}>
-        <NoteForm />
+        <NoteForm onClose={onClose} />
       </div>
     </div>,
     modalContainer
